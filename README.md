@@ -635,7 +635,7 @@ getyoutubetranscript.com and are not open source. To check either one yourself:
 - **Independently verified by four third-party MCP directories**, each of which connected
   to the live endpoint and confirmed the tools themselves (not just took our word for it):
   - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=getyoutubetranscript) — `com.getyoutubetranscript/youtube-transcript-and-youtube-search`, published via domain-ownership-verified HTTP `mcp-publisher`
-  - [Smithery](https://smithery.ai/server/@tubeagentkit/youtube-transcript) — its own scanner connected and discovered the tools
+  - Smithery — its own scanner connected and discovered the tools (Smithery closed its hosted directory listings on 2026-10-31, so there is no page to link to now)
   - [Glama](https://glama.ai/mcp/servers/tubeagentkit/youtube-mcp)
   - [LobeHub](https://market.lobehub.com/s/plugins/tubeagentkit-youtube-transcript)
 - **Live since 2026-09-12** — the OAuth 2.1 (DCR + CIMD) flow has also been exercised
