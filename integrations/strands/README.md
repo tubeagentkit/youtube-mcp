@@ -4,7 +4,7 @@ Give a [Strands Agents](https://strandsagents.com) agent YouTube tools through G
 
 ## Setup
 
-1. Create an API key at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). A new account gets 100 credits, no card required.
+1. Create an API key at [getyoutubetranscript.com/developers](https://getyoutubetranscript.com/developers). See [pricing](https://getyoutubetranscript.com/pricing) for plans and credits.
 2. Install Strands (this guide is written against `strands-agents` 1.65.0, whose `MCPClient` accepts `url` and `headers`):
 
 ```bash

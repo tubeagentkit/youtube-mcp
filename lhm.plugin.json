@@ -1,7 +1,7 @@
 {
   "identifier": "tubeagentkit-youtube-transcript",
   "name": "YouTube Transcript + YouTube Search MCP",
-  "description": "YouTube transcripts, video/channel search, channel browsing, and playlist extraction for AI agents, via the hosted getyoutubetranscript.com MCP server. API-key or OAuth auth, free tier, no card required.",
+  "description": "YouTube transcripts, video/channel search, channel browsing, and playlist extraction for AI agents, via the hosted getyoutubetranscript.com MCP server. API-key or OAuth auth. Plans and credits: https://getyoutubetranscript.com/pricing",
   "version": "1.0.0",
   "author": "TubeAgentKit",
   "authorUrl": "https://github.com/tubeagentkit",
