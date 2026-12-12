@@ -115,7 +115,7 @@ Errors read `Error (CODE): message`. Failed calls cost nothing.
 | `AI_FAILED` | The AI transcript could not be made; credits were refunded | Retry once later, then report it |
 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress for the account | Finish polling the running ones first |
 | `JOB_NOT_FOUND` | No AI transcript job with this id for this account (jobs are kept 7 days) | Start a new transcript request |
-| `UPSTREAM_*` | A temporary fetch problem | Retry once after a short wait, then report it |
+| `UPSTREAM_UNAVAILABLE`, `UPSTREAM_TIMEOUT` | A temporary problem reaching YouTube, or YouTube took longer than 25 seconds to answer | Retry once after a short wait, then report it |
 
 ## Without this MCP
 
