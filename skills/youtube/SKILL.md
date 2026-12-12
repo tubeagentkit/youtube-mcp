@@ -110,6 +110,7 @@ Errors read `Error (CODE): message`. Failed calls cost nothing.
 | `COMMENTS_DISABLED` | Comments are turned off | Report "no comments", not a failure |
 | `CURSOR_EXPIRED` | The page token is older than 24 hours | Start again from the first page |
 | `RATE_LIMITED` | Too many calls for the plan | Wait a moment and retry once. Pace calls rather than firing them all at once |
+| `UPSTREAM_RATE_LIMITED` | A temporary capacity limit on our side, not the plan's limit. Not charged | Retry once after a short wait, then report it |
 | `PAYMENT_REQUIRED` | No credits left, or not enough for the AI transcript (the message says how many it needs) | Tell the user; they top up in the [dashboard](https://getyoutubetranscript.com/dashboard) |
 | `LIVE_STREAM`, `TOO_LONG`, `AUDIO_UNAVAILABLE` | AI transcript refused: a live or upcoming stream, over 4 hours, or the audio can't be read. Not charged | Tell the user. Do not retry |
 | `AI_FAILED` | The AI transcript could not be made; credits were refunded | Retry once later, then report it |
