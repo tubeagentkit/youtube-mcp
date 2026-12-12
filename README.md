@@ -503,7 +503,7 @@ A channel's About panel: exact lifetime views, exact video count, subscribers, j
 
 ### 13. `get_channel_history`
 
-A channel's daily subscribers, lifetime views and video count, one point per UTC day, oldest first. History starts the first time anyone looks the channel up on getyoutubetranscript.com: a new channel returns an empty `points` list, and that call starts tracking it.
+A channel's daily subscribers, lifetime views and video count, one point per UTC day, oldest first. History starts the first time anyone looks the channel up on getyoutubetranscript.com: for a channel not tracked before, this call records today's numbers as the first point and starts tracking it.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|

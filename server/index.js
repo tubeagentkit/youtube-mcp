@@ -346,7 +346,7 @@ server.registerTool(
   "get_channel_history",
   {
     title: "Get Channel History",
-    description: "Use this when the user asks how a YouTube channel has grown over time: its daily subscribers, lifetime views and video count, oldest first. Accepts an @handle, channel URL, or UC... ID. History only exists from the day the channel was first looked up on getyoutubetranscript.com, so a new channel returns an empty points list and this call starts tracking it (check again in a few days). For today's numbers use get_channel_about.",
+    description: "Use this when the user asks how a YouTube channel has grown over time: its daily subscribers, lifetime views and video count, oldest first. Accepts an @handle, channel URL, or UC... ID. History only exists from the day the channel was first looked up on getyoutubetranscript.com, so for a new channel this call records today's numbers as the first point and starts tracking it (check again in a few days for a trend). For today's numbers use get_channel_about.",
     inputSchema: {
       channel: z.string().describe("Channel @handle, URL, or UC... id"),
       days: z.number().int().min(1).max(3650).optional().describe("How many days back to return (1-3650, default 365)"),

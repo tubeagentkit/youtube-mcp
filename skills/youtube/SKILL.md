@@ -30,7 +30,7 @@ This plugin bundles the hosted `youtube-transcript` MCP server (`https://getyout
 - Wants a channel's playlists → `list_channel_playlists`, or its community posts → `list_channel_posts`
 - Wants a channel's banner or profile picture → `get_channel_banner`
 - Asks how big or how old a channel is (lifetime views, exact video count, join date, country, links) → `get_channel_about`
-- Asks how a channel has grown over time → `get_channel_history` (daily points from the first time anyone looked the channel up; a new channel returns no points yet and this call starts tracking it)
+- Asks how a channel has grown over time → `get_channel_history` (daily points from the first time anyone looked the channel up; for a new channel this call records today's numbers as the first point and starts tracking it)
 - Wants videos similar to one they shared, or asks what to watch next → `get_related_videos`
 - Asks how many dislikes a video has → `get_video_dislikes` (estimates: say so)
 - Asks for a video's views, likes, upload date, tags, description or chapters → `get_video_details`
