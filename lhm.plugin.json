@@ -275,6 +275,46 @@
       }
     },
     {
+      "name": "get_channel_about",
+      "description": "Use this when the user asks how big or how old a YouTube channel is: its exact lifetime views, exact video count, subscribers, join date, country, or the links on its About panel. Accepts an @handle, channel URL, or UC... ID. joined_date is YYYY-MM-DD as YouTube shows it in UTC; numbers are null when YouTube hides them. For the channel's newest uploads use get_channel_latest_videos.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel @handle, URL, or UC... id"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
+      "name": "get_channel_history",
+      "description": "Use this when the user asks how a YouTube channel has grown over time: its daily subscribers, lifetime views and video count, oldest first. Accepts an @handle, channel URL, or UC... ID. History only exists from the day the channel was first looked up on getyoutubetranscript.com, so a new channel returns an empty points list and this call starts tracking it (check again in a few days). For today's numbers use get_channel_about.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel @handle, URL, or UC... id"
+          },
+          "days": {
+            "description": "How many days back to return (1-3650, default 365)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3650
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      }
+    },
+    {
       "name": "get_video_dislikes",
       "description": "Use this when the user asks how many dislikes a YouTube video has, or how well liked it is. YouTube no longer publishes dislikes, so this returns estimates from Return YouTube Dislike: likes, dislikes, a star rating and the view count. Say that the numbers are estimates.",
       "inputSchema": {

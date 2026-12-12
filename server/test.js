@@ -18,7 +18,9 @@ const { tools } = await client.listTools();
 const names = tools.map((t) => t.name).sort();
 console.log("tools:", names.join(", "));
 assert.deepEqual(names, [
+  "get_channel_about",
   "get_channel_banner",
+  "get_channel_history",
   "get_channel_latest_videos",
   "get_credits",
   "get_related_videos",
@@ -130,6 +132,8 @@ if (process.env.GYT_RUN_PAID_TESTS === "1") {
     ["get_video_details", { video_url: "dQw4w9WgXcQ" }, "views"],
     ["get_video_comments", { video_url: "dQw4w9WgXcQ" }, "comments"],
     ["get_channel_banner", { channel: "@veritasium" }, "has_banner"],
+    ["get_channel_about", { channel: "@veritasium" }, "total_views"],
+    ["get_channel_history", { channel: "@veritasium", days: 30 }, "points"],
   ]) {
     const result = await client.callTool({ name, arguments: args });
     assert.equal(result.isError, undefined, result.content[0].text);

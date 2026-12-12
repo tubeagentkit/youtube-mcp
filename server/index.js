@@ -332,6 +332,31 @@ server.registerTool(
 );
 
 server.registerTool(
+  "get_channel_about",
+  {
+    title: "Get Channel About",
+    description: "Use this when the user asks how big or how old a YouTube channel is: its exact lifetime views, exact video count, subscribers, join date, country, or the links on its About panel. Accepts an @handle, channel URL, or UC... ID. joined_date is YYYY-MM-DD as YouTube shows it in UTC; numbers are null when YouTube hides them. For the channel's newest uploads use get_channel_latest_videos.",
+    inputSchema: { channel: z.string().describe("Channel @handle, URL, or UC... id") },
+    annotations: readOnly,
+  },
+  tool(async ({ channel }) => json(await apiGet("/channel/about", { channel })))
+);
+
+server.registerTool(
+  "get_channel_history",
+  {
+    title: "Get Channel History",
+    description: "Use this when the user asks how a YouTube channel has grown over time: its daily subscribers, lifetime views and video count, oldest first. Accepts an @handle, channel URL, or UC... ID. History only exists from the day the channel was first looked up on getyoutubetranscript.com, so a new channel returns an empty points list and this call starts tracking it (check again in a few days). For today's numbers use get_channel_about.",
+    inputSchema: {
+      channel: z.string().describe("Channel @handle, URL, or UC... id"),
+      days: z.number().int().min(1).max(3650).optional().describe("How many days back to return (1-3650, default 365)"),
+    },
+    annotations: readOnly,
+  },
+  tool(async ({ channel, days }) => json(await apiGet("/channel/history", { channel, days })))
+);
+
+server.registerTool(
   "get_related_videos",
   {
     title: "Get Related Videos",

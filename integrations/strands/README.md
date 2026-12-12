@@ -45,7 +45,7 @@ Listing the tools works without a key, but every tool call needs one: without th
 | `get_transcript_languages` | Caption languages a video has |
 | `search_youtube` | Search YouTube videos or channels |
 | `get_channel_latest_videos` | A channel's details and latest uploads |
-| `list_channel_videos`, `list_channel_playlists`, `list_channel_posts`, `search_channel_videos`, `get_channel_banner` | Channel data |
+| `list_channel_videos`, `list_channel_playlists`, `list_channel_posts`, `search_channel_videos`, `get_channel_banner`, `get_channel_about`, `get_channel_history` | Channel data |
 | `list_playlist_videos` | Videos in a playlist |
 | `get_related_videos`, `get_video_dislikes` | Videos suggested next to a video, and like/dislike estimates |
 | `get_video_details`, `get_video_comments` | A video's views, likes, upload date and tags, and its top comments |
