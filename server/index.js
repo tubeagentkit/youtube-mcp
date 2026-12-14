@@ -13,11 +13,6 @@ const API_BASE = (process.env.GYT_API_BASE || "https://getyoutubetranscript.com/
 const API_KEY = process.env.GYT_API_KEY;
 const REQUEST_TIMEOUT_MS = 60_000;
 
-if (!API_KEY) {
-  console.error("GYT_API_KEY is not set. Get a free key at https://getyoutubetranscript.com/dashboard");
-  process.exit(1);
-}
-
 class ApiCallError extends Error {
   constructor(code, message) {
     super(message);
@@ -27,6 +22,9 @@ class ApiCallError extends Error {
 
 /** GET an API path, dropping empty params. Returns the whole JSON body and the credits the call took (X-Credits-Charged). */
 async function apiFetch(path, params) {
+  if (!API_KEY) {
+    throw new ApiCallError("MISSING_API_KEY", "GYT_API_KEY is not set. Get a free key at https://getyoutubetranscript.com/dashboard");
+  }
   const url = new URL(API_BASE + path);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, String(value));
