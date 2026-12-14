@@ -6,7 +6,7 @@
   "setup": {
     "notice": "Each successful call uses 1 credit from your GetYouTubeTranscript account; failed calls are free.",
     "steps": [
-      "Create an API key at getyoutubetranscript.com/developers (new accounts get 100 credits)"
+      "Create an API key at getyoutubetranscript.com/developers (plans and credits: getyoutubetranscript.com/pricing)"
     ]
   },
   "homepage": "https://getyoutubetranscript.com",

@@ -17,7 +17,7 @@
         "type": "text",
         "default": "",
         "placeholder": "sk_live_...",
-        "hint": "Your GetYouTubeTranscript API key from https://getyoutubetranscript.com/developers (new accounts get 100 credits)"
+        "hint": "Your GetYouTubeTranscript API key from https://getyoutubetranscript.com/developers (plans and credits: https://getyoutubetranscript.com/pricing)"
       }
     }
   },

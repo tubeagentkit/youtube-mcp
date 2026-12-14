@@ -1,7 +1,7 @@
 """YouTube Transcript (GetYouTubeTranscript) - Gradio app and MCP server.
 
 Each tool takes your own GetYouTubeTranscript API key (create one at
-https://getyoutubetranscript.com/developers; new accounts get 100 credits),
+https://getyoutubetranscript.com/developers; plans and credits at /pricing),
 so this Space never spends anyone else's credits. Launched with
 mcp_server=True, so MCP clients can call the same functions as tools.
 """
