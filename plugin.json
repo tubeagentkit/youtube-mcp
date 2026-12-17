@@ -57,7 +57,9 @@
         "brandColor": "#DC2626",
         "brandColorDark": "#F87171",
         "composerIcon": "./assets/icon.png",
-        "logo": "./assets/logo.png"
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo.png"
       },
       "review": {
         "test_cases": {
