@@ -24,7 +24,7 @@
   <a href="https://glama.ai/mcp/servers/tubeagentkit/youtube-mcp"><img src="https://glama.ai/mcp/servers/tubeagentkit/youtube-mcp/badges/score.svg" alt="tubeagentkit/youtube-mcp MCP server" height="28"/></a>
 </p>
 
-Eighteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Cursor, VS Code, Windsurf, and 15+ other MCP-compatible clients.
+Nineteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Cursor, VS Code, Windsurf, and 15+ other MCP-compatible clients.
 
 ```
 https://getyoutubetranscript.com/api/mcp
@@ -162,7 +162,7 @@ Or edit `~/.cursor/mcp.json`:
 <details>
 <summary><b>ChatGPT</b></summary>
 
-Enable Developer Mode, then `Settings` → `Connected Apps` → `Add` → URL `https://getyoutubetranscript.com/api/mcp`. Leave Client ID/Secret blank for Dynamic Client Registration, or use OAuth sign-in directly.
+`Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. OpenAI offers custom MCP servers on Business, Enterprise and Edu workspaces (admins), on the web.
 
 </details>
 
@@ -359,7 +359,7 @@ Both methods issue a token scoped and audience-bound to this specific MCP server
 
 ## Available Tools
 
-All eighteen tools are exposed automatically once you connect. **1 credit = 1 successful request**, except AI transcripts (3 credits per minute of video). Failed or rate-limited calls never consume credits.
+All nineteen tools are exposed automatically once you connect. **1 credit = 1 successful request**, except AI transcripts (3 credits per minute of video). Failed or rate-limited calls never consume credits.
 
 ### 1. `get_youtube_transcript`
 
