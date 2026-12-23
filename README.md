@@ -705,6 +705,8 @@ Other ways to use the [GetYouTubeTranscript API](https://getyoutubetranscript.co
 
 Comparing options, including other tools: [awesome-youtube-transcripts](https://github.com/tubeagentkit/awesome-youtube-transcripts) lists libraries, hosted APIs, MCP servers and speech-to-text tools for YouTube transcripts.
 
+For YouTube MCP servers side by side, hosted and local, see [Best YouTube MCP servers compared](https://getyoutubetranscript.com/best/youtube-mcp-servers).
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
