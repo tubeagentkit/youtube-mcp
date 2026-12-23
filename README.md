@@ -707,6 +707,8 @@ Comparing options, including other tools: [awesome-youtube-transcripts](https://
 
 For YouTube MCP servers side by side, hosted and local, see [Best YouTube MCP servers compared](https://getyoutubetranscript.com/best/youtube-mcp-servers).
 
+For your own recordings rather than YouTube videos (meetings, interviews, lectures, podcasts), the separate [GYT Transcript connector](https://getyoutubetranscript.com/gyt-transcript) turns an audio or video file you upload from the chat, or a direct file link, into text you can ask about.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
