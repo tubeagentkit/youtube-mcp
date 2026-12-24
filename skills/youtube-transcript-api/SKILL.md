@@ -91,7 +91,7 @@ Success: `{"success": true, "data": {...}}`. Failure: `{"success": false, "code"
 | 422 | `LIVE_STREAM`, `TOO_LONG`, `AUDIO_UNAVAILABLE` | AI transcript refused: live or upcoming stream, over 4 hours, or the audio can't be read. Not charged. Do not retry. |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress, or too many failed today. Wait for one to finish. |
 | 502 | `AI_FAILED` | The AI transcript could not be made; credits were refunded. Retry once later. |
-| 404 | `TRANSCRIPT_NOT_FOUND`, `TRANSCRIPT_DISABLED`, `VIDEO_UNAVAILABLE`, `LANGUAGE_NOT_AVAILABLE` | That video has no usable transcript. Record it and move on to the next video. |
+| 404 | `TRANSCRIPT_NOT_FOUND`, `TRANSCRIPT_DISABLED`, `VIDEO_UNAVAILABLE`, `LANGUAGE_NOT_AVAILABLE` | That video has no usable transcript. Record it and move on to the next video. `VIDEO_UNAVAILABLE` may add `reason`: `private`, `age_restricted`, `members_only` or `removed`. |
 | 429 | `RATE_LIMITED` | Too many requests this minute. Back off (wait, then retry with exponential delay). |
 | 429 | `UPSTREAM_RATE_LIMITED` | Temporary capacity limit on our side, not the key's plan limit. Retry with backoff (no `Retry-After` header). Not charged. |
 | 429 | `TOO_MANY_BATCHES` | 5 batches still running. Wait for one to complete before submitting another. |
