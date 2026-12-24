@@ -149,6 +149,35 @@ Or edit `~/.cursor/mcp.json`:
 </details>
 
 <details>
+<summary><b>OpenCode</b></summary>
+
+**OpenCode 2** signs in through your browser, no API key:
+
+```sh
+opencode mcp add youtube-transcript --global --url https://getyoutubetranscript.com/api/mcp
+opencode mcp auth youtube-transcript
+```
+
+**OpenCode 1** needs an API key. Set it as `GYT_API_KEY` in the environment OpenCode runs in, then:
+
+```sh
+opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --header 'Authorization=Bearer {env:GYT_API_KEY}'
+```
+
+OpenCode 1 can show the server as connected without a key, because the tool list is public. Requests only work once the key is set.
+</details>
+
+<details>
+<summary><b>Hermes Agent</b></summary>
+
+```sh
+hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --auth oauth
+```
+
+Open the sign-in link Hermes shows, then start a new session. There is also a [plugin with four skills](https://github.com/tubeagentkit/youtube-transcript-hermes-plugin), which uses an API key.
+</details>
+
+<details>
 <summary><b>Windsurf</b></summary>
 
 Add to `~/.codeium/windsurf/mcp_config.json`:
