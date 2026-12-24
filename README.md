@@ -31,6 +31,14 @@ Nineteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Curs
 https://getyoutubetranscript.com/api/mcp
 ```
 
+**Connect without an API key:** in Claude or ChatGPT, add that address as a custom connector and sign in. In Claude Code, run the line below, then type `/mcp` and sign in.
+
+```sh
+claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+```
+
+Every other client is under [Quick Install](#quick-install).
+
 **Quick taste:**
 
 ```txt
@@ -69,33 +77,6 @@ Video details, comments, playlists and channel uploads are available from the of
 | Many searches | 10,000 quota units a day, 100 per search: about 100 searches | 1 credit per search page |
 
 The bundled [`youtube` skill](skills/youtube/SKILL.md) also teaches the agent how to cite moment links, read the transcript header, handle each error code and keep large transcripts out of its answer.
-
----
-
-## Install as an Agent Plugin
-
-This repo root is also an [Agent Plugins 1.0.0](https://agent-plugins.org/specification) package. It bundles the MCP server with a `youtube` skill that tells the agent which tool to use when, what each one costs, and how to avoid wasting credits.
-
-```text
-plugin.json                # plugin manifest
-mcp.json                   # hosted MCP server (streamable-http, OAuth, no key in the file)
-skills/youtube/SKILL.md    # when and how to use the 19 tools
-```
-
-In VS Code, run **Chat: Install Plugin From Source** and paste `https://github.com/tubeagentkit/youtube-mcp`. Other clients that support Agent Plugins can point at this repo or a local clone. For Cursor there is a separate [plugin repo](https://github.com/tubeagentkit/youtube-transcript-cursor-plugin).
-
-The package holds no credentials. Check the manifests against the published schemas yourself:
-
-```sh
-curl -sO https://agent-plugins.org/schemas/1.0.0/plugin.schema.json
-curl -sO https://agent-plugins.org/schemas/1.0.0/mcp.schema.json
-npx ajv-cli@5 validate --spec=draft2020 -s plugin.schema.json -d plugin.json
-npx ajv-cli@5 validate --spec=draft2020 -s mcp.schema.json -d mcp.json
-```
-
-### ChatGPT and Codex
-
-The same `plugin.json` carries the ChatGPT/Codex plugin directory listing under `extensions.com.openai` (other clients ignore it). `scripts/build-openai-zip.sh` checks it against OpenAI's field limits and builds the upload ZIP in `dist/`, with only `plugin.json`, `mcp.json`, `skills/` and `assets/`.
 
 ---
 
@@ -306,6 +287,33 @@ Summarize this video for me: https://youtu.be/dQw4w9WgXcQ
 ```
 
 The agent calls `get_youtube_transcript` and summarizes the result. If you connected via OAuth, there's no key to configure at all — just approve the connection once.
+
+---
+
+## Install as an Agent Plugin
+
+This repo root is also an [Agent Plugins 1.0.0](https://agent-plugins.org/specification) package. It bundles the MCP server with a `youtube` skill that tells the agent which tool to use when, what each one costs, and how to avoid wasting credits.
+
+```text
+plugin.json                # plugin manifest
+mcp.json                   # hosted MCP server (streamable-http, OAuth, no key in the file)
+skills/youtube/SKILL.md    # when and how to use the 19 tools
+```
+
+In VS Code, run **Chat: Install Plugin From Source** and paste `https://github.com/tubeagentkit/youtube-mcp`. Other clients that support Agent Plugins can point at this repo or a local clone. For Cursor there is a separate [plugin repo](https://github.com/tubeagentkit/youtube-transcript-cursor-plugin).
+
+The package holds no credentials. Check the manifests against the published schemas yourself:
+
+```sh
+curl -sO https://agent-plugins.org/schemas/1.0.0/plugin.schema.json
+curl -sO https://agent-plugins.org/schemas/1.0.0/mcp.schema.json
+npx ajv-cli@5 validate --spec=draft2020 -s plugin.schema.json -d plugin.json
+npx ajv-cli@5 validate --spec=draft2020 -s mcp.schema.json -d mcp.json
+```
+
+### ChatGPT and Codex
+
+The same `plugin.json` carries the ChatGPT/Codex plugin directory listing under `extensions.com.openai` (other clients ignore it). `scripts/build-openai-zip.sh` checks it against OpenAI's field limits and builds the upload ZIP in `dist/`, with only `plugin.json`, `mcp.json`, `skills/` and `assets/`.
 
 ---
 
