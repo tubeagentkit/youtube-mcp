@@ -653,12 +653,14 @@ getyoutubetranscript.com and are not open source. To check either one yourself:
 
 - **Run the local server's live test** — `GYT_API_KEY=sk_live_... npm test --prefix server`
   starts `server/index.js` over stdio, lists all 18 tools, and calls the free ones.
+- **Run the offline smoke test** — `npm run smoke --prefix server` starts the same server and
+  checks its tool list without an API key. CI runs it on every pull request.
 - **Run [`verify.js`](./verify.js) against the hosted endpoint** — zero dependencies, zero auth required:
   ```sh
   node verify.js
   ```
   It performs the real MCP handshake (`initialize` then `tools/list`) against the live
-  endpoint and prints the server's actual response, including all 18 real tool schemas.
+  endpoint and prints the server's actual response and the names of all 19 tools.
   Tool *discovery* is public; only tool *calls* require an API key or OAuth token (see
   [Authentication](#authentication)).
 - **Independently verified by four third-party MCP directories**, each of which connected
