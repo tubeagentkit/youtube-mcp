@@ -167,15 +167,21 @@ The second command opens your browser to sign in. `grok mcp doctor` checks the c
 <details>
 <summary><b>VS Code</b></summary>
 
+Create `.vscode/mcp.json`:
+
 ```json
-"mcp.servers": {
-  "youtube-transcript": {
-    "type": "http",
-    "url": "https://getyoutubetranscript.com/api/mcp",
-    "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+{
+  "servers": {
+    "youtube-transcript": {
+      "type": "http",
+      "url": "https://getyoutubetranscript.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
   }
 }
 ```
+
+Leave out the `headers` line to sign in through your browser instead: VS Code asks the first time a tool runs.
 
 </details>
 
