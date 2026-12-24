@@ -91,6 +91,15 @@ The bundled [`youtube` skill](skills/youtube/SKILL.md) also teaches the agent ho
 <details>
 <summary><b>Claude Code (CLI)</b></summary>
 
+Sign in through your browser, no API key:
+
+```sh
+claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+claude mcp login youtube-transcript
+```
+
+Or with an API key:
+
 ```sh
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
 ```
@@ -126,11 +135,9 @@ codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp 
 </details>
 
 <details>
-<summary><b>Cursor</b></summary>
+<summary><b>Cursor (now Grok Build)</b></summary>
 
-`Settings` → `Features` → `MCP` → `Add New MCP Server` — Type: `SSE`/`HTTP`, URL: `https://getyoutubetranscript.com/api/mcp`.
-
-Or edit `~/.cursor/mcp.json`:
+Cursor was renamed Grok Build on November 30, 2026. The desktop app still reads `~/.cursor/mcp.json`. Leave out the `headers` line to sign in through your browser instead of using a key:
 
 ```json
 {
@@ -142,6 +149,18 @@ Or edit `~/.cursor/mcp.json`:
   }
 }
 ```
+
+</details>
+
+<details>
+<summary><b>Grok Build TUI (terminal)</b></summary>
+
+```sh
+grok mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+grok mcp login youtube-transcript
+```
+
+The second command opens your browser to sign in. `grok mcp doctor` checks the connection.
 
 </details>
 
