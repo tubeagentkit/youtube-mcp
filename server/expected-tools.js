@@ -1,0 +1,21 @@
+// Tool names the stdio server must expose, sorted. Shared by smoke.test.js and test.js.
+export const EXPECTED_TOOLS = [
+  "get_channel_about",
+  "get_channel_banner",
+  "get_channel_history",
+  "get_channel_latest_videos",
+  "get_credits",
+  "get_related_videos",
+  "get_transcript_job",
+  "get_transcript_languages",
+  "get_video_comments",
+  "get_video_details",
+  "get_video_dislikes",
+  "get_youtube_transcript",
+  "list_channel_playlists",
+  "list_channel_posts",
+  "list_channel_videos",
+  "list_playlist_videos",
+  "search_channel_videos",
+  "search_youtube",
+];

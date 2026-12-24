@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { EXPECTED_TOOLS } from "./expected-tools.js";
 
 const transport = new StdioClientTransport({
   command: process.execPath,
@@ -17,26 +18,7 @@ await client.connect(transport);
 const { tools } = await client.listTools();
 const names = tools.map((t) => t.name).sort();
 console.log("tools:", names.join(", "));
-assert.deepEqual(names, [
-  "get_channel_about",
-  "get_channel_banner",
-  "get_channel_history",
-  "get_channel_latest_videos",
-  "get_credits",
-  "get_related_videos",
-  "get_transcript_job",
-  "get_transcript_languages",
-  "get_video_comments",
-  "get_video_details",
-  "get_video_dislikes",
-  "get_youtube_transcript",
-  "list_channel_playlists",
-  "list_channel_posts",
-  "list_channel_videos",
-  "list_playlist_videos",
-  "search_channel_videos",
-  "search_youtube",
-]);
+assert.deepEqual(names, EXPECTED_TOOLS);
 
 const transcriptTool = tools.find((t) => t.name === "get_youtube_transcript");
 assert.ok(transcriptTool.inputSchema.properties.timestamps, "get_youtube_transcript should accept timestamps");
