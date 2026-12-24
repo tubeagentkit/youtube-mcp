@@ -98,6 +98,25 @@ claude mcp add --transport http youtube-transcript https://getyoutubetranscript.
 </details>
 
 <details>
+<summary><b>Codex CLI</b></summary>
+
+One command, no API key. Codex opens your browser so you can sign in:
+
+```sh
+codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
+```
+
+`codex mcp list` should then show `OAuth`. If it shows `Not logged in`, run `codex mcp login youtube-transcript`.
+
+On a machine without a browser, set your API key as `GYT_API_KEY` and add the server with it:
+
+```sh
+codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --bearer-token-env-var GYT_API_KEY
+```
+
+</details>
+
+<details>
 <summary><b>Claude Desktop / Claude Web (OAuth)</b></summary>
 
 1. Settings → **Connectors** → **Add custom connector**
@@ -145,6 +164,25 @@ Or edit `~/.cursor/mcp.json`:
 <summary><b>ChatGPT</b></summary>
 
 `Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. OpenAI offers custom MCP servers on Business, Enterprise and Edu workspaces (admins), on the web.
+
+</details>
+
+<details>
+<summary><b>Google Antigravity</b></summary>
+
+In the app: `Plugins` → `Installed` → `MCP Servers` → `Add MCP Server` → `+ Custom`, paste `https://getyoutubetranscript.com/api/mcp`, then click **Authenticate**.
+
+In the CLI, run this, then type `/mcp` and choose **Authenticate**:
+
+```sh
+agy mcp add youtube-transcript https://getyoutubetranscript.com/api/mcp
+```
+
+Or skip the browser and use an API key:
+
+```sh
+agy mcp add -H "Authorization: Bearer YOUR_API_KEY" youtube-transcript https://getyoutubetranscript.com/api/mcp
+```
 
 </details>
 
