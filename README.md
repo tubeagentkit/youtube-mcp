@@ -23,6 +23,7 @@
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-4CAF50?style=for-the-badge" alt="MIT License"/></a>
   <a href="https://glama.ai/mcp/servers/tubeagentkit/youtube-mcp"><img src="https://glama.ai/mcp/servers/tubeagentkit/youtube-mcp/badges/score.svg" alt="tubeagentkit/youtube-mcp MCP server" height="28"/></a>
   <a href="https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md"><img src="https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da?style=for-the-badge" alt="Emerging in Awesome AI Agents"/></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-tubeagentkit-youtube-mcp-6ccb0dc1"><img src="https://mcp-index.tensorblock.co/v1/servers/github-tubeagentkit-youtube-mcp-6ccb0dc1/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 Nineteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Cursor, VS Code, Windsurf, and 15+ other MCP-compatible clients.
