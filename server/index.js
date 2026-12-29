@@ -13,10 +13,12 @@ const API_BASE = (process.env.GYT_API_BASE || "https://getyoutubetranscript.com/
 const API_KEY = process.env.GYT_API_KEY;
 const REQUEST_TIMEOUT_MS = 60_000;
 
-if (!API_KEY) {
-  console.error("GYT_API_KEY is not set. Get a free key at https://getyoutubetranscript.com/dashboard");
-  process.exit(1);
-}
+const MISSING_KEY_MESSAGE =
+  "GYT_API_KEY is not set. Create a key at https://getyoutubetranscript.com/dashboard, add it to this server's env settings, then restart the server.";
+
+// Keep running without a key: clients can still list the tools, and a call says what is missing
+// instead of the client only reporting that the server failed to start.
+if (!API_KEY) console.error(MISSING_KEY_MESSAGE);
 
 class ApiCallError extends Error {
   constructor(code, message) {
@@ -27,6 +29,8 @@ class ApiCallError extends Error {
 
 /** GET an API path, dropping empty params. Returns the whole JSON body and the credits the call took (X-Credits-Charged). */
 async function apiFetch(path, params) {
+  if (!API_KEY) throw new ApiCallError("MISSING_API_KEY", MISSING_KEY_MESSAGE);
+
   const url = new URL(API_BASE + path);
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== "") url.searchParams.set(key, String(value));

@@ -489,6 +489,13 @@ Then point your client at it, e.g. Claude Desktop / Cursor:
 }
 ```
 
+Or run it in Docker, from the cloned folder:
+
+```sh
+docker build -t youtube-mcp .
+docker run -i --rm -e GYT_API_KEY=sk_live_your_key_here youtube-mcp
+```
+
 Live integration test (uses only free tools): `GYT_API_KEY=sk_live_... npm test --prefix server`
 
 ---

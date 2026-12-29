@@ -24,3 +24,20 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci --prefix server
       - run: npm run smoke --prefix server
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t youtube-mcp .
+      - name: List the tools from the container
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' > in.jsonl
+          (cat in.jsonl; sleep 5) | docker run -i --rm youtube-mcp > out.jsonl
+          grep -q '"get_youtube_transcript"' out.jsonl
