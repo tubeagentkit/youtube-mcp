@@ -203,7 +203,7 @@ Leave out the `headers` line to sign in through your browser instead: VS Code as
 <details>
 <summary><b>ChatGPT</b></summary>
 
-`Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. OpenAI documents custom MCP servers for Business, Enterprise and Edu (admins), on the web. On 30 December 2026 a Free account showed the option too, so check yours.
+`Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. On ChatGPT web. OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on Go, Plus and Pro, not on Free (read 30 December 2026); its [help article](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) names Business, Enterprise and Edu, where an admin may have to add it.
 
 </details>
 
