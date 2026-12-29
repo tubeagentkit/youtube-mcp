@@ -209,6 +209,7 @@ Or skip the browser and use an API key:
 agy mcp add -H "Authorization: Bearer YOUR_API_KEY" youtube-transcript https://getyoutubetranscript.com/api/mcp
 ```
 
+[Step-by-step Antigravity guide](https://getyoutubetranscript.com/integrations/antigravity?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
@@ -228,6 +229,8 @@ opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/m
 ```
 
 OpenCode 1 can show the server as connected without a key, because the tool list is public. Requests only work once the key is set.
+
+[Step-by-step OpenCode guide](https://getyoutubetranscript.com/integrations/opencode?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
@@ -238,6 +241,60 @@ hermes mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
 ```
 
 Open the sign-in link Hermes shows, then start a new session. There is also a [plugin with four skills](https://github.com/tubeagentkit/youtube-transcript-hermes-plugin), which uses an API key.
+
+[Step-by-step Hermes Agent guide](https://getyoutubetranscript.com/integrations/hermes-agent?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>Kiro (IDE and CLI)</b></summary>
+
+Add to `~/.kiro/settings/mcp.json` (both read this file), or to `.kiro/settings/mcp.json` for one project:
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "url": "https://getyoutubetranscript.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+[Step-by-step Kiro guide](https://getyoutubetranscript.com/integrations/kiro?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>Open WebUI</b></summary>
+
+As an administrator, open **Settings > Integrations**, click **+** next to **Connectors** under **Tools** and choose **MCP**. Enter:
+
+- **URL:** `https://getyoutubetranscript.com/api/mcp`
+- **Auth:** `Bearer`, with your API key as the **Key**
+- **Connection ID:** `youtube`
+
+Save, then switch the server on under **+ > Tools** in a chat. Test with a real request such as "use get_credits": **Verify Connection** also passes with a wrong key, because the tool list is public.
+
+[Open WebUI guide, with a separate sign-in for each user](https://getyoutubetranscript.com/integrations/open-webui?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+</details>
+
+<details>
+<summary><b>LM Studio</b></summary>
+
+LM Studio 0.3.17 or later. In the **Program** tab, click **Install**, then **Edit mcp.json**:
+
+```json
+{
+  "mcpServers": {
+    "youtube-transcript": {
+      "url": "https://getyoutubetranscript.com/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+[LM Studio guide, with context sizes for long videos](https://getyoutubetranscript.com/integrations/lm-studio?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
 
 <details>
