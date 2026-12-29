@@ -50,6 +50,21 @@ The agent chains `search_channel_videos` and `get_youtube_transcript` on its own
 
 ---
 
+## At a glance
+
+| Question | Answer |
+|---|---|
+| Where does it run? | On our server. Nothing to install. A [local version](#run-locally-stdio) is in this repo too |
+| Do I need a YouTube API key or a Google Cloud project? | No |
+| Do I need an account? | Yes, a GetYouTubeTranscript account. Sign in through your AI app, or use an API key |
+| What does it cost? | Most calls use 1 credit and failed calls use none. Plans are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp) |
+| What if a video has no captions? | [`create_ai_transcript`](#2-create_ai_transcript) makes a transcript from the audio, for videos up to 4 hours |
+| Can it change my YouTube channel? | No. It never asks for access to your channel, and it can't upload, edit or comment |
+| What can't it read? | Private videos, and what is shown on screen without being said |
+| License | MIT for the code in this repo. The hosted service is a paid product |
+
+---
+
 ## Why this MCP
 
 |  | This MCP | Typical single-purpose YouTube MCP |
