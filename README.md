@@ -4,10 +4,10 @@
   </a>
 </p>
 
-<h1 align="center">YouTube Transcript MCP Server: Transcripts, Search, Channels & Playlists</h1>
+<h1 align="center">YouTube Transcript MCP Server for Claude, ChatGPT and Cursor</h1>
 
 <p align="center">
-  A remote YouTube MCP server and custom connector for Claude and ChatGPT: YouTube transcripts and translation, video and channel search, video details and comments, channel browsing, in-channel search, and playlist extraction.<br/>
+  Give Claude, ChatGPT, Cursor or any MCP client the transcript of any YouTube video that has captions, plus YouTube search, channels, playlists, video details and comments. It is a hosted server: nothing to install, and no YouTube API key.<br/>
   API key <b>or</b> OAuth 2.1 sign-in. See <a href="https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp">pricing</a> for plans and credits.
 </p>
 
