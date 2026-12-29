@@ -294,6 +294,35 @@ Save, then switch the server on under **+ > Tools** in a chat. Test with a real 
 </details>
 
 <details>
+<summary><b>Goose</b></summary>
+
+Try it in one session. Your browser opens to sign in, and no key is needed:
+
+```bash
+goose session --with-streamable-http-extension "https://getyoutubetranscript.com/api/mcp"
+```
+
+To keep it, run `goose configure`, choose **Add Extension**, then **Remote Extension (Streamable HTTP)**, and enter the same URL.
+
+[Goose guide, with the API key version for config.yaml](https://getyoutubetranscript.com/integrations/goose?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
+</details>
+
+<details>
+<summary><b>Microsoft Copilot Studio</b></summary>
+
+In your agent, go to **Tools**, **Add a tool**, **New tool**, **Model Context Protocol**, and enter:
+
+- Server URL: `https://getyoutubetranscript.com/api/mcp`
+- Authentication: API key, type Header, header name `x-api-key`
+
+Then create a connection, paste your key, and select **Add to agent**.
+
+[Copilot Studio guide, with instructions to paste into your agent](https://getyoutubetranscript.com/integrations/copilot-studio?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
+</details>
+
+<details>
 <summary><b>LM Studio</b></summary>
 
 LM Studio 0.3.17 or later. In the **Program** tab, click **Install**, then **Edit mcp.json**:
