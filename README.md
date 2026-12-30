@@ -231,20 +231,27 @@ agy mcp add -H "Authorization: Bearer YOUR_API_KEY" youtube-transcript https://g
 <details>
 <summary><b>OpenCode</b></summary>
 
-**OpenCode 2** signs in through your browser, no API key:
+Add the server, then sign in through your browser. No API key needed.
 
-```sh
+**OpenCode 2:**
+
+```bash
 opencode mcp add youtube-transcript --global --url https://getyoutubetranscript.com/api/mcp
 opencode mcp auth youtube-transcript
 ```
 
-**OpenCode 1** needs an API key. Set it as `GYT_API_KEY` in the environment OpenCode runs in, then:
+**OpenCode 1** (it does not know `--global` and already saves the server for every project):
 
-```sh
-opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --header 'Authorization=Bearer {env:GYT_API_KEY}'
+```bash
+opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp
+opencode mcp auth youtube-transcript
 ```
 
-OpenCode 1 can show the server as connected without a key, because the tool list is public. Requests only work once the key is set.
+**With an API key instead:** set it as `GYT_API_KEY` in the environment OpenCode runs in, then:
+
+```bash
+opencode mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --header 'Authorization=Bearer {env:GYT_API_KEY}'
+```
 
 [Step-by-step OpenCode guide](https://getyoutubetranscript.com/integrations/opencode?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 </details>
