@@ -4,6 +4,7 @@
 // Run: npm run smoke --prefix server
 
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
 import { fileURLToPath } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -39,4 +40,49 @@ try {
   console.log("missing key message ok");
 } finally {
   await client.close();
+}
+
+// The API takes `page_token` alone for the next search page (a continuation
+// already carries the query and type), so search_youtube must drop q/type
+// when a continuation is set, like the other paged tools do.
+const seenUrls = [];
+const api = createServer((req, res) => {
+  seenUrls.push(new URL(req.url, "http://127.0.0.1"));
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(JSON.stringify({ success: true, data: { video_results: [] } }));
+});
+await new Promise((resolve) => api.listen(0, "127.0.0.1", resolve));
+
+const pagingClient = new Client({ name: "youtube-mcp-smoke-paging", version: "1.0.0" });
+try {
+  await pagingClient.connect(
+    new StdioClientTransport({
+      command: process.execPath,
+      args: [SERVER],
+      env: {
+        ...envWithoutKey,
+        GYT_API_KEY: "test-key",
+        GYT_API_BASE: `http://127.0.0.1:${api.address().port}/api/v1`,
+      },
+      stderr: "ignore",
+    }),
+  );
+
+  const first = await pagingClient.callTool({
+    name: "search_youtube",
+    arguments: { query: "linear algebra", search_type: "channel" },
+  });
+  assert.equal(first.isError, undefined, first.content[0].text);
+  assert.deepEqual(Object.fromEntries(seenUrls[0].searchParams), { q: "linear algebra", type: "channel" });
+
+  const next = await pagingClient.callTool({
+    name: "search_youtube",
+    arguments: { query: "linear algebra", search_type: "channel", continuation: "c_next" },
+  });
+  assert.equal(next.isError, undefined, next.content[0].text);
+  assert.deepEqual(Object.fromEntries(seenUrls[1].searchParams), { page_token: "c_next" });
+  console.log("search_youtube continuation sends page_token alone ok");
+} finally {
+  await pagingClient.close();
+  api.close();
 }

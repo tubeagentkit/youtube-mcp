@@ -252,7 +252,8 @@ server.registerTool(
   },
   tool(async ({ query, search_type, continuation }) => {
     if (!continuation && !query) return errorResult("BAD_REQUEST", "Provide either query or continuation.");
-    return json(await apiGet("/search", { q: query, type: search_type, page_token: continuation }));
+    // A continuation already carries the query and type: the API takes page_token alone for the next page.
+    return json(await apiGet("/search", continuation ? { page_token: continuation } : { q: query, type: search_type }));
   })
 );
 
