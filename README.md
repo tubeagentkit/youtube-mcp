@@ -31,7 +31,7 @@ Nineteen tools, one hosted endpoint, no local install, for Claude, ChatGPT, Curs
 https://getyoutubetranscript.com/api/mcp
 ```
 
-**Connect without an API key:** in Claude or ChatGPT, add that address as a custom connector and sign in. In Claude Code, run the line below, then type `/mcp` and sign in.
+**Connect without an API key:** in ChatGPT, add that address as a custom connector and sign in. In the Claude app, add it with `?signin=1` at the end ([steps](#connect-the-claude-app)), so Claude asks you to sign in. In Claude Code, run the line below, then type `/mcp` and sign in.
 
 ```sh
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
@@ -141,12 +141,13 @@ codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp 
 
 </details>
 
+<a id="connect-the-claude-app"></a>
 <details>
 <summary><b>Claude Desktop / Claude Web (OAuth)</b></summary>
 
-1. Settings → **Connectors** → **Add custom connector**
-2. Name: `YouTube Transcript` · URL: `https://getyoutubetranscript.com/api/mcp`
-3. Click **Add**, then **Connect** and sign in via browser — no API key needed.
+1. **Customize > Connectors** → **+ Add** → **Add custom connector**
+2. Paste `https://getyoutubetranscript.com/api/mcp?signin=1` and click **Continue**. The `?signin=1` at the end makes Claude ask you to sign in.
+3. Claude shows **OAuth** as the sign-in method. Click **Add**, sign in, and click **Allow**. No API key needed.
 
 </details>
 
@@ -853,6 +854,7 @@ Back off and retry after a short delay — don't hammer it in a tight loop.
 <details>
 <summary><b>OAuth connection issues</b></summary>
 
+- **Claude never asked you to sign in and every tool call fails:** remove the connector and add it again with `?signin=1` at the end of the address ([steps](#connect-the-claude-app))
 - Clear cookies for getyoutubetranscript.com and retry
 - Ensure popup/redirect blockers aren't interfering with the consent screen
 - If your client supports both DCR and CIMD, try the other registration method
