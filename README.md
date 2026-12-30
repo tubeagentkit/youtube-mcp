@@ -59,6 +59,7 @@ The agent chains `search_channel_videos` and `get_youtube_transcript` on its own
 | Do I need an account? | Yes, a GetYouTubeTranscript account. Sign in through your AI app, or use an API key |
 | What does it cost? | Most calls use 1 credit and failed calls use none. Plans are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp) |
 | What if a video has no captions? | [`create_ai_transcript`](#2-create_ai_transcript) makes a transcript from the audio, for videos up to 4 hours |
+| Can Claude or ChatGPT read YouTube comments with it? | Yes, on any public video with comments turned on: the top comments with likes and reply counts, then more pages, and up to 10 replies under a comment |
 | Can it change my YouTube channel? | No. It never asks for access to your channel, and it can't upload, edit or comment |
 | What can't it read? | Private videos, and what is shown on screen without being said |
 | License | MIT for the code in this repo. The hosted service is a paid product |
@@ -756,7 +757,7 @@ A video's title, description, channel and subscriber count, views, likes, upload
 
 ### 17. `get_video_comments`
 
-A page of a video's top comments: text, commenter, likes, reply count and age. For the next page, call again with the same `video_url` plus `continuation`.
+A page of a video's top comments: text, commenter, likes, reply count and age. For the next page, call again with the same `video_url` plus `continuation`. To read the first replies to a comment (up to 10), pass its `replies_next_page_token` as `continuation`. Paging returns most comments, not every single one (260 of 282 in our test on three videos, 30 December 2026).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
