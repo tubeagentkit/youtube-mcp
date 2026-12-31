@@ -57,6 +57,14 @@ if ((cases.negative ?? []).length !== 3) errors.push('review needs exactly 3 neg
     }
 });
 
+// Codex cuts a plugin skill's SKILL.md at 8,000 bytes, front matter included (seen with codex-cli 0.180.0).
+// Longer material goes into references/ next to it.
+const MAX_SKILL_BYTES = 8000;
+for (const skill of readdirSync(join(root, 'skills'))) {
+    const bytes = statSync(join(root, 'skills', skill, 'SKILL.md')).size;
+    if (bytes > MAX_SKILL_BYTES) errors.push(`skills/${skill}/SKILL.md is ${bytes} bytes (max ${MAX_SKILL_BYTES})`);
+}
+
 // No secrets may ship in the ZIP.
 const secretPattern = /sk_live_[A-Za-z0-9_-]{10,}|Bearer\s+[A-Za-z0-9._-]{20,}/;
 const scan = (dir) => {

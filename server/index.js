@@ -167,7 +167,7 @@ async function channelPage(path, { channel, continuation }, firstPageParams = {}
   return json(await apiGet(path, continuation ? { continuation } : { channel, ...firstPageParams }));
 }
 
-const server = new McpServer({ name: "youtube-mcp", version: "1.5.1" });
+const server = new McpServer({ name: "youtube-mcp", version: "1.5.2" });
 
 server.registerTool(
   "get_youtube_transcript",
