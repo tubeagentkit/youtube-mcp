@@ -810,7 +810,7 @@ Check the remaining credit balance for your key/account. No parameters.
 
 ### A daily digest of the channels you follow
 
-Claude can run a prompt on a schedule and use this server while it does. In Claude, open **Scheduled** in the left sidebar, click **New task**, set it to daily, and paste this with your own channels:
+Claude can run a prompt on a schedule and use this server while it does. In Claude, click **Scheduled** in the left sidebar, then **New** and **Set up manually**. Paste this under **Instructions** with your own channels, keep **Daily**, pick a time and click **Create**:
 
 ```text
 Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
@@ -819,7 +819,7 @@ transcript and write three bullet points with timestamps and a link to
 the video. If there is nothing new, say so in one line.
 ```
 
-Set the reading tools to run without asking first. With a tool on **Always ask**, a scheduled run can wait for your answer or finish without it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
+Scheduled tasks use connectors without asking you each time. Only a tool you set to always need approval can pause a run or be left out of it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
 
 ---
 
