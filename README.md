@@ -808,6 +808,19 @@ Check the remaining credit balance for your key/account. No parameters.
 | 🌍 **Translate a video** | "Give me this talk in Spanish with timestamps: [URL]" |
 | 💬 **Audience reaction** | "What do viewers think of this video? Quote the top comments: [URL]" |
 
+### A daily digest of the channels you follow
+
+Claude can run a prompt on a schedule and use this server while it does. In Claude, open **Scheduled** in the left sidebar, click **New task**, set it to daily, and paste this with your own channels:
+
+```text
+Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
+and @3blue1brown. For each one published in the past 24 hours, get the
+transcript and write three bullet points with timestamps and a link to
+the video. If there is nothing new, say so in one line.
+```
+
+Set the reading tools to run without asking first. With a tool on **Always ask**, a scheduled run can wait for your answer or finish without it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
+
 ---
 
 ## Pricing & Rate Limits
