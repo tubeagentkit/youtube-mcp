@@ -254,7 +254,7 @@ Leave out the `headers` line to sign in through your browser instead: VS Code as
 
 In the app: `Plugins` → `Installed` → `MCP Servers` → `Add MCP Server` → `+ Custom`, paste `https://getyoutubetranscript.com/api/mcp`, then click **Authenticate**.
 
-In the CLI, run this, then type `/mcp` and choose **Authenticate**:
+In the CLI, run this, then type `/mcp` and choose **Authenticate**. After you click Allow in the browser, copy the code it shows and paste it back into Antigravity:
 
 ```sh
 agy mcp add youtube-transcript https://getyoutubetranscript.com/api/mcp
