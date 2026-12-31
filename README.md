@@ -104,6 +104,16 @@ The bundled [`youtube` skill](skills/youtube/SKILL.md) also teaches the agent ho
 
 > **Tip:** to stop repeating "use the transcript tool", add a standing instruction to your client's rules or custom instructions, for example: *"When I share a YouTube link, fetch its transcript with the youtube-transcript MCP before answering."*
 
+**One command for several apps.** [add-mcp](https://github.com/neon-solutions/add-mcp), an open-source installer by Neon, adds this server to the AI apps you pick (Claude Code, Codex, Cursor, VS Code, OpenCode, Gemini CLI and more):
+
+```sh
+npx add-mcp 'https://getyoutubetranscript.com/api/mcp?signin=1' -g
+```
+
+Then sign in through your browser, once per app. In Claude Code type `/mcp`, in Codex run `codex mcp login getyoutubetranscript`, in OpenCode run `opencode mcp auth getyoutubetranscript`, in Gemini CLI type `/mcp auth getyoutubetranscript`. Without `-g` the server is added to the current project only.
+
+Or set up one app by hand:
+
 <details>
 <summary><b>Claude Code (CLI)</b></summary>
 
