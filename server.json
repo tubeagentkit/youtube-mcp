@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.getyoutubetranscript/youtube-transcript-and-youtube-search",
-  "title": "YouTube Transcript + YouTube Search MCP",
+  "title": "GetYouTubeTranscript: YouTube Transcript & Search MCP",
   "description": "YouTube transcripts (captions or speech-to-text), search, comments, channels and playlists.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repository": {
     "url": "https://github.com/tubeagentkit/youtube-mcp",
     "source": "github"
