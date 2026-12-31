@@ -123,6 +123,25 @@ claude mcp add --transport http youtube-transcript https://getyoutubetranscript.
 </details>
 
 <details>
+<summary><b>Gemini CLI</b></summary>
+
+Install the extension in your terminal, no API key:
+
+```bash
+gemini extensions install https://github.com/tubeagentkit/youtube-mcp
+```
+
+Then start `gemini` in a folder you trust and sign in. Your browser opens our sign-in page:
+
+```text
+/mcp auth youtube-transcript
+```
+
+The sign-in needs a browser on the same computer. Over SSH, add the server with an API key instead: [Gemini CLI guide](https://getyoutubetranscript.com/integrations/gemini-cli?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
+
+</details>
+
+<details>
 <summary><b>Codex CLI</b></summary>
 
 One command, no API key. Codex opens your browser so you can sign in:

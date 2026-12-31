@@ -1,10 +1,14 @@
 {
   "name": "youtube-transcript",
-  "version": "1.4.0",
-  "description": "YouTube transcripts, video and channel search, channel browsing, and playlist extraction for Gemini CLI, via the hosted getyoutubetranscript.com MCP server.",
+  "version": "1.5.0",
+  "description": "Read, summarize and search YouTube videos in Gemini CLI: transcripts with timestamps, AI transcripts for videos without captions, comments, channels and playlists. Sign in with your browser, no API key.",
+  "contextFileName": "GEMINI.md",
   "mcpServers": {
     "youtube-transcript": {
-      "httpUrl": "https://getyoutubetranscript.com/api/mcp"
+      "httpUrl": "https://getyoutubetranscript.com/api/mcp?signin=1",
+      "oauth": {
+        "enabled": true
+      }
     }
   }
 }
