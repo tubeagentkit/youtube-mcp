@@ -102,7 +102,7 @@ Success: `{"success": true, "data": {...}}`. Failure: `{"success": false, "code"
 
 `/playlist`, `/channel/videos`, `/channel/playlists`, `/channel/posts`, and `/channel/search` return `continuation_token`. Pass it back as `continuation` (and nothing else) to get the next page, until `has_more` is false. `/search` uses the same token but takes it as `page_token`. Tokens are short opaque handles (`c_...`) that expire after 24 hours: never build or edit one, and don't store them for later runs.
 
-If the requested `language` has no captions, `/transcript` may fall back to another available language: `language_code` then differs from `requested_language`, so check it before assuming you got the one you asked for. `caption_type: "auto"` means YouTube speech recognition (names and terms can be misheard).
+If the requested `language` has no captions, `/transcript` may fall back to another available language: `language_code` then differs from `requested_language`, so check it before assuming you got the one you asked for. For a video in another language, pass that language (e.g. `ja`): `en` can return YouTube's automatic English captions, a translation of what was said. `caption_type: "auto"` means YouTube speech recognition (names and terms can be misheard).
 
 ## Many videos: use `/batch`
 
