@@ -1,6 +1,6 @@
 {
   "name": "youtube-transcript",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Read, summarize and search YouTube videos in Gemini CLI: transcripts with timestamps, AI transcripts for videos without captions, comments, channels and playlists. Sign in with your browser, no API key.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
