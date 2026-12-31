@@ -37,6 +37,17 @@ https://getyoutubetranscript.com/api/mcp
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
 ```
 
+**Or let your coding agent set it up.** Paste this into Claude Code, Codex, Cursor or another agent that can run commands:
+
+```text
+Add the GetYouTubeTranscript MCP server to this app, for all my projects.
+If you are Claude Code, run:
+claude mcp add --scope user --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp
+In any other app, follow https://github.com/tubeagentkit/youtube-mcp#quick-install
+Then tell me how to sign in through my browser in this app, and whether I need to restart it.
+Don't ask me to paste an API key into the chat.
+```
+
 Every other client is under [Quick Install](#quick-install).
 
 **Quick taste:**
