@@ -142,6 +142,8 @@ Or with an API key:
 claude mcp add --transport http youtube-transcript https://getyoutubetranscript.com/api/mcp --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
+[Claude Code guide, with signing in over SSH and what to ask](https://getyoutubetranscript.com/integrations/claude-code?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
 </details>
 
 <details>
@@ -180,6 +182,8 @@ On a machine without a browser, set your API key as `GYT_API_KEY` and add the se
 codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp --bearer-token-env-var GYT_API_KEY
 ```
 
+[Codex guide, with adding it to one project only](https://getyoutubetranscript.com/integrations/codex?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
 </details>
 
 <a id="connect-the-claude-app"></a>
@@ -189,6 +193,8 @@ codex mcp add youtube-transcript --url https://getyoutubetranscript.com/api/mcp 
 1. Open **[Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=GetYouTubeTranscript&connectorUrl=https%3A%2F%2Fgetyoutubetranscript.com%2Fapi%2Fmcp%3Fsignin%3D1)**: Claude shows its form with the address filled in. Or open it yourself: **Customize > Connectors** → **+ Add** → **Add custom connector**
 2. Check that the address is exactly `https://getyoutubetranscript.com/api/mcp?signin=1` and click **Continue**. The `?signin=1` at the end makes Claude ask you to sign in.
 3. Claude shows **OAuth** as the sign-in method. Click **Add**, sign in, and click **Allow**. No API key needed.
+
+[Claude guide, with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 
 </details>
 
@@ -207,6 +213,8 @@ Cursor was renamed Grok Build on November 30, 2026. The desktop app still reads 
   }
 }
 ```
+
+[Cursor guide, with a one-click install button](https://getyoutubetranscript.com/integrations/cursor?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 
 </details>
 
@@ -241,12 +249,16 @@ Create `.vscode/mcp.json`:
 
 Leave out the `headers` line to sign in through your browser instead: VS Code asks the first time a tool runs.
 
+[VS Code guide, with a one-click install button](https://getyoutubetranscript.com/integrations/vscode?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
+
 </details>
 
 <details>
 <summary><b>ChatGPT</b></summary>
 
 `Plugins` → `+` → `Add custom MCP server`, enter the URL `https://getyoutubetranscript.com/api/mcp`, choose OAuth and sign in. No Developer Mode needed. On ChatGPT web. OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on Go, Plus and Pro, not on Free (read 30 December 2026); its [help article](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt) names Business, Enterprise and Edu, where an admin may have to add it.
+
+[ChatGPT guide, with what to do when the connection stops working](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 
 </details>
 
@@ -423,6 +435,8 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
   }
 }
 ```
+
+[Cline guide, with where its MCP settings are](https://getyoutubetranscript.com/integrations/cline?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp)
 
 </details>
 
