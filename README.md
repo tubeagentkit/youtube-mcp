@@ -887,7 +887,7 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 <details>
 <summary><b>No credits (402)</b></summary>
 
-Check your balance and top up or upgrade at the [dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
+Check your balance and pick a plan at the [dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp). Subscribers can also buy top-ups there.
 </details>
 
 <details>
