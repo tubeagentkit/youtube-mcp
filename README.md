@@ -97,6 +97,7 @@ Video details, comments, playlists and channel uploads are available from the of
 | You want | Official YouTube Data API | This MCP |
 |---|---|---|
 | Transcript of someone else's video | Caption download works only for the video's owner | `get_youtube_transcript`, any public video with captions |
+| The speaker's own words, not a dub or a translation | Captions only for the video's owner | `get_youtube_transcript` with `language: "original"`, when YouTube marks the spoken language |
 | Transcript in another language | Only the tracks the creator uploaded | `translate`, with timestamps kept aligned |
 | Related videos | Endpoint removed in 2023 | `get_related_videos` |
 | Dislike count | Hidden since 2021 | `get_video_dislikes` (community estimates) |
@@ -641,12 +642,14 @@ Fetch the full transcript for a YouTube video, plus its title/author/thumbnail m
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | `video_url` | string | **required** | YouTube URL (full or short) or an 11-character video ID |
-| `language` | string | optional | Language code, e.g. `en`, `es`. Defaults to `en` |
+| `language` | string | optional | Language code, e.g. `en`, `es`. Defaults to `en`. `original` returns the captions in the language spoken, when YouTube marks it |
 | `send_metadata` | boolean | optional | Include title/author/thumbnail. Defaults to `true` |
 | `timestamps` | boolean | optional | One line per caption, each starting with its `[m:ss]` start time (`[h:mm:ss]` past an hour). Defaults to `false` (one block of text) |
 | `translate` | string | optional | Language code to machine-translate the transcript into, e.g. `es`, `zh-CN`. Timestamps stay aligned, and the header gains `## Translated to: es (machine translation)` |
 
 **Cost:** 1 credit, with or without `timestamps` or `translate`. A video without captions returns an error: use `create_ai_transcript` for it.
+
+**Videos that are not in English:** the default returns English when the video has it, which can be a translation or a dub. A Spanish TEDx talk (`NPE7i8wuupk`) comes back in English by default and in Spanish with `language: "original"`. The `## Language:` line in the answer always names the track you got.
 
 ### 2. `create_ai_transcript`
 
