@@ -880,6 +880,8 @@ credits are low or used up, tell me in the first line.
 
 Each run uses one credit per channel checked and one per transcript. Three channels every day come to about 90 credits a month plus one per new video; the smallest paid plan has 1,000 a month.
 
+In Claude Code, type `/schedule every day at 8am:` followed by the same text. These tasks run in the cloud and use the connectors on your Claude account, not a server you added with `claude mcp add`, which is saved on your computer. Add GetYouTubeTranscript as a connector on claude.ai first ([Claude Code docs](https://code.claude.com/docs/en/routines)).
+
 Scheduled tasks use connectors without asking you each time. Only a tool you set to always need approval can pause a run or be left out of it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
 
 ---
