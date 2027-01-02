@@ -874,8 +874,11 @@ Claude can run a prompt on a schedule and use this server while it does. In Clau
 Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
 and @3blue1brown. For each one published in the past 24 hours, get the
 transcript and write three bullet points with timestamps and a link to
-the video. If there is nothing new, say so in one line.
+the video. If there is nothing new, say so in one line. If a tool says my
+credits are low or used up, tell me in the first line.
 ```
+
+Each run uses one credit per channel checked and one per transcript. Three channels every day come to about 90 credits a month plus one per new video; the smallest paid plan has 1,000 a month.
 
 Scheduled tasks use connectors without asking you each time. Only a tool you set to always need approval can pause a run or be left out of it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)). [More on Claude](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-mcp).
 
