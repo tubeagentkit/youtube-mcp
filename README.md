@@ -54,11 +54,19 @@ Every other client is under [Quick Install](#quick-install).
 **Quick taste:**
 
 ```txt
-Search @veritasium for videos about black holes, pull the transcript of the
-two best matches, and tell me where they disagree.
+Read the transcripts of the last five uploads on @veritasium and tell me which
+ones mention Einstein. Quote the line and link to the moment.
 ```
 
-The agent chains `search_channel_videos` and `get_youtube_transcript` on its own. No code on your side.
+What came back in Claude Code on January 2, 2027 (shortened):
+
+> Three of the five mention Einstein.
+>
+> - *I finally saw quantum physics with my own eyes*, [36:29](https://www.youtube.com/watch?v=KfODG5REyss&t=2189s): "And the author of that forgotten paper was none other than Albert Einstein."
+> - *Randomness is a lie*, [36:05](https://www.youtube.com/watch?v=uXuQF_PPg5U&t=2165s): "God does not play dice with the universe."
+> - *Are Rogue Waves Real?*, [24:23](https://www.youtube.com/watch?v=WbM7GP7QoEM&t=1463s): only names him in "Bose-Einstein condensates".
+
+The agent called `get_channel_latest_videos` once and `get_youtube_transcript` five times on its own: 6 credits, no code on your side.
 
 ---
 
